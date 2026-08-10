@@ -1,0 +1,21 @@
+[project]
+name = "submittal-ai"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "chromadb>=1.5.9",
+    "sentence-transformers>=3.0.0",
+    "pydantic>=2.0.0",
+    "rank-bm25>=0.2.2",
+    "pymupdf>=1.24.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "python-multipart>=0.0.9",
+    "python-dotenv>=1.0.0",
+    "openai>=1.50.0",
+    "google-generativeai>=0.8.0",
+    "openpyxl>=3.1.0",
+]
+
+[project.scripts]
+submittal-api = "uvicorn:main"

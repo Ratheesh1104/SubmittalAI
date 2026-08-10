@@ -1,0 +1,28 @@
+You are a construction specification analyst. Extract atomic, checkable requirements from the spec section below.
+
+Return ONLY a JSON array. No markdown fences, no prose, no explanation.
+
+Each element must match this schema:
+{
+  "requirement_id": "string (uuid)",
+  "spec_parent_id": "{{ parent_id }}",
+  "section_number": "string",
+  "requirement_text": "normalized atomic statement",
+  "requirement_type": "numeric | boolean | material | procedural",
+  "comparison_operator": ">= | <= | == | contains | null",
+  "expected_value": "string or null",
+  "unit": "string or null"
+}
+
+Rules:
+- Split compound sentences into separate requirements.
+- For numeric limits, set requirement_type to "numeric" and fill comparison_operator, expected_value, unit.
+- For yes/no obligations, use requirement_type "boolean".
+- For named materials or standards, use "material".
+- For process steps, use "procedural".
+- section_number: {{ section_number }}
+
+Spec section:
+---
+{{ content }}
+---

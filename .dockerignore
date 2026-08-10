@@ -1,0 +1,11 @@
+.venv
+__pycache__
+**/__pycache__
+*.pyc
+chroma_db
+submittal_review.db
+data/documents
+web
+.git
+.env
+tests
